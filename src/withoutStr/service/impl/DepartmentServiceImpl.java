@@ -1,0 +1,39 @@
+package withoutStr.service.impl;
+
+import withoutStr.dao.DepartmentDao;
+import withoutStr.dao.impl.DepartmentDaoImpl;
+import withoutStr.models.Department;
+import withoutStr.service.DepartmentService;
+import withoutStr.service.GenericService;
+
+import java.util.List;
+
+public class DepartmentServiceImpl implements DepartmentService, GenericService<Department> {
+    DepartmentDao departmentDao = new DepartmentDaoImpl();
+
+    @Override
+    public List<Department> getAllDepartmentByHospital(Long id) {
+        return departmentDao.getAllDepartmentByHospital(id);
+    }
+
+    @Override
+    public Department findDepartmentByName(String name) {
+        return departmentDao.findDepartmentByName(name);
+    }
+
+    @Override
+    public String add(Long hospitalId, Department department) {
+        return departmentDao.add(hospitalId, department);
+    }
+
+    @Override
+    public void removeById(Long id) {
+        departmentDao.removeById(id);
+    }
+
+    @Override
+    public String updateById(Long id, Department department) {
+        return departmentDao.updateById(id, department);
+    }
+
+}
